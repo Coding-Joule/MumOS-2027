@@ -4,3 +4,4 @@ const DEFAULT={name:'Mum',memories:[{title:'A year of adventures',body:'Thank yo
 let cfg;try{cfg={...DEFAULT,...JSON.parse(localStorage.getItem('mumos-config')||'{}')}}catch{cfg={...DEFAULT}};
 if(window.MUMOS_IMPORTED)cfg={...cfg,...window.MUMOS_IMPORTED};
 
+

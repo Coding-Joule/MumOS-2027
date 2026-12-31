@@ -74,3 +74,38 @@ header{height:58px;display:flex;align-items:center;justify-content:space-between
 @media(max-height:560px){.apps{grid-template-columns:repeat(3,90px);grid-auto-rows:83px;gap:5px}.app{width:90px;height:83px}.startmenu{max-height:calc(100dvh - 68px)}}
 .win{max-height:calc(100% - 64px)}
 .win.full{width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-height:none!important}
+
+
+/* Desktop-style pictograms and branded shortcut marks. */
+.apps{grid-template-columns:repeat(2,98px);grid-auto-rows:89px;gap:6px;max-height:calc(100% - 22px)}
+.app{height:87px;width:98px;gap:5px;padding:4px 2px;border-radius:4px}
+.app.selected{background:#9acadd36;border-color:#aad4e187}
+.app .tile,.startapps .tile,.filebutton .tile,.dockbtn .tile,.binrow .tile{background:none!important;box-shadow:none!important;border-radius:0;display:grid;place-items:center;overflow:visible}
+.app .tile{width:51px;height:51px;font-size:28px;filter:drop-shadow(0 3px 3px #0004)}
+.dockbtn .tile{height:31px;width:31px;font-size:20px}.startapps .tile{height:40px;width:40px}.tile>*{position:relative;display:grid;place-items:center}
+.chrome-fallback{width:92%;height:92%;border-radius:50%;background:conic-gradient(from 60deg,#e5b53d 0 120deg,#41a560 120deg 240deg,#d94c49 240deg);position:relative;box-shadow:0 1px 3px #0004}
+.chrome-fallback:before{content:'';width:45%;height:45%;background:#4087f3;border:2px solid white;border-radius:50%;position:absolute;inset:0;margin:auto}
+.chrome-fallback img{width:100%;height:100%;position:absolute;inset:0;z-index:1}
+.youtube-mark{width:92%;height:68%;background:#ff0033;border-radius:24%;color:white;font-size:0.78em;display:grid;place-items:center;text-shadow:none}
+.pc-monitor{width:91%;height:65%;background:linear-gradient(135deg,#9edbee,#254e74);border:3px solid #b9c9c9;border-bottom:5px solid #859da5;border-radius:4px;box-shadow:inset 0 0 0 2px #18364a}
+.pc-monitor:before{content:'';position:absolute;width:24%;height:23%;bottom:-24%;background:#abbaad}
+.pc-monitor:after{content:'';position:absolute;width:55%;height:7%;bottom:-32%;background:#b6c4c6;border-radius:2px}
+.pc-bin{width:62%;height:78%;clip-path:polygon(3% 8%,97% 8%,87% 100%,13% 100%);background:linear-gradient(90deg,#a3c8cc99,#e8f2f1 30%,#a3c8cc 70%,#bedbdb);border-radius:3px 3px 11px 11px;border-top:5px solid #dbe8e7;box-shadow:inset 0 0 0 1px #748e96;color:#427d72;font-size:.8em}
+.pc-folder{width:94%;height:68%;border-radius:3px 5px 5px 5px;background:linear-gradient(155deg,#f9df93,#c7943f);box-shadow:inset 0 -3px #b98c3b;color:#896a2e;font-size:.75em}
+.pc-folder:before{content:'';position:absolute;left:0;top:-16%;width:45%;height:28%;border-radius:4px 7px 0 0;background:#efc66f;z-index:-1}
+.pc-folder.locked{background:linear-gradient(155deg,#d8c5ec,#786a95);color:#f9f3ff}
+.pc-folder.locked:before{background:#b9a3d7}
+.pc-calculator{width:70%;height:93%;border-radius:5px;background:#203a4e;display:flex;flex-direction:column;padding:12%;gap:10%;box-shadow:inset 0 0 0 1px #99b1ba}
+.pc-calculator span{height:26%;width:100%;background:#dbeadf;border-radius:2px}
+.pc-calculator i{display:block;width:100%;height:58%;background:repeating-linear-gradient(90deg,#b4c8c6 0 22%,transparent 22% 30%),repeating-linear-gradient(0deg,transparent 0 23%,#203a4e 23% 31%);border-radius:2px}
+.pc-notepad{height:90%;width:69%;background:repeating-linear-gradient(0deg,#fbf7e8 0 13%,#96b5c5 13% 15%);border-radius:4px;border-top:6px solid #5a90bd;border-left:3px solid #e29a85;box-shadow:0 2px 4px #0003}
+.pc-terminal{width:95%;height:75%;background:#14242a;border:2px solid #91a9b3;border-radius:5px;color:#baffcf;font:bold .72em monospace}
+.pc-gear{width:90%;height:90%;border-radius:8px;background:linear-gradient(145deg,#d3dde0,#7d9ca8);font-size:1.35em;color:#25485d}
+.pc-update{height:85%;width:85%;border-radius:12px;background:linear-gradient(145deg,#b2d2bb,#487d65);color:white;font-size:1.3em}
+.pc-mail{width:92%;height:69%;border-radius:5px;background:linear-gradient(145deg,#f9dfce,#b87275);color:white;font-size:1em}
+.pc-exe{width:82%;height:90%;border-radius:6px;background:linear-gradient(155deg,#b9d2e6,#477798);font:bold 1em monospace;color:white}
+.binrow{display:flex;align-items:center;gap:12px}.binrow .tile{width:37px;height:37px;flex:none}.binrow span:nth-child(2){flex:1}
+.launchbox{display:grid;justify-items:center;padding:14px 0}.launchbox .tile{width:74px;height:74px;background:none;box-shadow:none;font-size:52px}.launchbox h2{margin-top:16px}.searchform{display:flex;gap:8px;width:100%}.searchform input{min-width:0;flex:1}.externalbutton{text-decoration:none;display:inline-flex;align-items:center}
+.calc{max-width:390px;margin:10px auto}.calc input{font-size:34px!important;text-align:right;font-variant-numeric:tabular-nums;height:65px;margin-bottom:10px}.calckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calckeys button{min-height:49px;background:#fff;color:#233d43;border:1px solid #cbdad1;border-radius:7px;font-size:21px}.calckeys button:hover{background:#e5efe8}.calckeys button.calcop{background:#26585a;color:white}.notepad{min-height:260px!important;font-family:ui-monospace,monospace!important}
+@media(min-width:1000px) and (min-height:700px){.apps{grid-template-columns:repeat(2,102px);grid-auto-rows:93px}.app{width:102px;height:91px}}
+@media(max-width:680px){.apps{grid-template-columns:repeat(3,80px);grid-auto-rows:76px;gap:4px}.app{height:75px;width:80px}.app .tile{width:42px;height:42px}.app em{font-size:12px}.dockbtn .tile{width:27px;height:27px}}

@@ -4,7 +4,7 @@ let originalHTML='<!DOCTYPE html>'+document.documentElement.outerHTML;
 if(location.protocol !== 'file:') fetch(location.href).then(r=>r.ok?r.text():Promise.reject()).then(t=>{originalHTML=t}).catch(()=>{});
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sound=false, z=30, opened={}, unlocked=false, updateDone=false, videoBlob=null, videoURL='', toastTimer, jokeIndex=0, endingFrame=0;
-const APPS=[['explorer','This Computer','▰'],['trash','Recycle Bin','▥'],['memory','Memory Archive','▤'],['evan','Evan.exe','⌘'],['update','2027 Update','⟳'],['terminal','Terminal','>_'],['vault','CLASSIFIED','◈'],['future','Future Post','✦']];
+const APPS=[['explorer','This Computer','▰'],['trash','Recycle Bin','▥'],['chrome','Google Chrome','●'],['youtube','YouTube','▶'],['calculator','Calculator','▦'],['notes','Notepad','▤'],['memory','Memory Archive','▤'],['evan','Evan.exe','⌘'],['update','2027 Update','⟳'],['terminal','Terminal','>_'],['vault','CLASSIFIED','◈'],['future','Future Post','✦']];
 function audio(){if(!sound)return;try{const A=window.AudioContext||window.webkitAudioContext;const ctx=new A();const osc=ctx.createOscillator(),g=ctx.createGain();osc.type='sine';osc.frequency.value=570;g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);osc.connect(g);g.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.13);osc.onended=()=>ctx.close()}catch{}}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3700)}
 function setClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'\n'+d.toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'})}
@@ -13,21 +13,37 @@ for(let i=0;i<54;i++){const s=document.createElement('span');s.className='star';
 $('mumname').textContent=cfg.name;
 $('loginname').textContent=cfg.name;
 const allApps=[...APPS,['setup','Settings','⚙']];
-const tile=([id,name,icon])=>'<span class="tile '+id+'">'+esc(icon)+'</span>';
-$('apps').innerHTML=APPS.map(a=>'<button class="app" data-app="'+a[0]+'">'+tile(a)+'<em>'+esc(a[1])+'</em></button>').join('');
-$('dock').innerHTML=allApps.filter(a=>['explorer','memory','evan','update','terminal','vault','future','setup'].includes(a[0])).map(([id,name,icon])=>'<button class="dockbtn" data-app="'+id+'" aria-label="'+name+'" title="'+name+'">'+esc(icon)+'</button>').join('');
+let recycled=[];try{recycled=JSON.parse(localStorage.getItem('mumos-recycled')||'[]');if(!Array.isArray(recycled))recycled=[]}catch{}
+let hiddenShortcuts=[];try{hiddenShortcuts=JSON.parse(localStorage.getItem('mumos-hidden-shortcuts')||'[]');if(!Array.isArray(hiddenShortcuts))hiddenShortcuts=[]}catch{}
+const icons={explorer:'<span class="pc-monitor"></span>',trash:'<span class="pc-bin"><span>♻</span></span>',chrome:'<span class="chrome-fallback"><img src="https://www.google.com/chrome/static/images/chrome-logo.svg" alt="" onerror="this.remove()"></span>',youtube:'<span class="youtube-mark">▶</span>',calculator:'<span class="pc-calculator"><span></span><i></i></span>',notes:'<span class="pc-notepad"></span>',memory:'<span class="pc-folder"></span>',vault:'<span class="pc-folder locked">◈</span>',terminal:'<span class="pc-terminal">&gt;_</span>',setup:'<span class="pc-gear">⚙</span>',update:'<span class="pc-update">⟳</span>',future:'<span class="pc-mail">✉</span>',evan:'<span class="pc-exe">E</span>'};
+const tile=([id,name,icon])=>'<span class="tile '+id+'">'+(icons[id]||esc(icon))+'</span>';
+let selectedShortcut=null;
+function desktopIcons(){$('apps').innerHTML=APPS.filter(a=>!hiddenShortcuts.includes(a[0])).map(a=>'<button class="app'+(selectedShortcut===a[0]?' selected':'')+'" data-app="'+a[0]+'" title="'+esc(a[1])+'" aria-label="'+esc(a[1])+'" aria-pressed="'+(selectedShortcut===a[0])+'">'+tile(a)+'<em>'+esc(a[1])+'</em></button>').join('');}
+function persistShortcuts(){try{localStorage.setItem('mumos-recycled',JSON.stringify(recycled));localStorage.setItem('mumos-hidden-shortcuts',JSON.stringify(hiddenShortcuts))}catch{}}
+function selectShortcut(id){selectedShortcut=id;document.querySelectorAll('#apps [data-app]').forEach(b=>{const active=b.dataset.app===id;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))})}
+function recycleShortcut(id){if(!id||['trash','explorer'].includes(id))return;const a=APPS.find(a=>a[0]===id);if(!a||hiddenShortcuts.includes(id))return;hiddenShortcuts.push(id);recycled.push(id);persistShortcuts();selectedShortcut=null;desktopIcons();refresh('trash');toast(a[1]+' shortcut moved to Recycle Bin.')}
+function restoreShortcut(id){recycled=recycled.filter(x=>x!==id);hiddenShortcuts=hiddenShortcuts.filter(x=>x!==id);persistShortcuts();desktopIcons();refresh('trash');toast('Shortcut restored.')}
+function resetShortcuts(){recycled=[];hiddenShortcuts=[];persistShortcuts();desktopIcons();refresh('trash');toast('Desktop shortcuts restored.')}
+desktopIcons();
+$('dock').innerHTML=allApps.filter(a=>['explorer','chrome','calculator','notes','memory','terminal','vault','setup'].includes(a[0])).map(a=>'<button class="dockbtn" data-app="'+a[0]+'" aria-label="'+esc(a[1])+'" title="'+esc(a[1])+'">'+tile(a)+'</button>').join('');
 function populateStart(q=''){const found=allApps.filter(a=>a[1].toLowerCase().includes(q.toLowerCase()));$('startapps').innerHTML=found.length?found.map(a=>'<button data-app="'+a[0]+'">'+tile(a)+'<span>'+esc(a[1])+'</span></button>').join(''):'<p>No matching apps.</p>'}
 populateStart();
 function closeMenus(){$('startmenu').hidden=true;$('contextmenu').hidden=true;$('startbtn').setAttribute('aria-expanded','false')}
 $('startbtn').onclick=()=>{const show=$('startmenu').hidden;closeMenus();$('startmenu').hidden=!show;$('startbtn').setAttribute('aria-expanded',String(show));if(show){$('appsearch').value='';populateStart()}};
 $('appsearch').oninput=e=>populateStart(e.target.value);
 $('appsearch').onkeydown=e=>{if(e.key==='Enter')$('startapps').querySelector('button')?.click()};
-document.addEventListener('click',e=>{const app=e.target.closest('[data-app]');if(app){openApp(app.dataset.app);return}if(!e.target.closest('#startmenu,#startbtn,#contextmenu'))closeMenus()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+let pointerType='mouse',holdTimer,holdPoint,held=false;
+document.addEventListener('pointerdown',e=>{pointerType=e.pointerType||'mouse';held=false;const app=e.target.closest('#apps [data-app]');if(pointerType==='touch'&&app){holdPoint=[e.clientX,e.clientY];holdTimer=setTimeout(()=>{held=true;app.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:holdPoint[0],clientY:holdPoint[1]}))},550)}});
+document.addEventListener('pointermove',e=>{if(holdPoint&&Math.hypot(e.clientX-holdPoint[0],e.clientY-holdPoint[1])>12){clearTimeout(holdTimer);holdPoint=null}});
+['pointerup','pointercancel'].forEach(type=>document.addEventListener(type,()=>{clearTimeout(holdTimer);holdPoint=null}));
+
+document.addEventListener('click',e=>{const app=e.target.closest('[data-app]');if(app){if(held){held=false;return}const id=app.dataset.app;if(app.classList.contains('dockbtn')&&opened[id]?.style.display!=='none'&&app.classList.contains('active')){opened[id].style.display='none';app.classList.remove('active');return}if(app.classList.contains('app')&&pointerType==='mouse'&&e.detail!==0){selectShortcut(id);if(e.detail>=2)openApp(id);return}openApp(id);return}if(e.target.id==='workspace'||e.target.id==='apps')selectShortcut(null);if(!e.target.closest('#startmenu,#startbtn,#contextmenu'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();selectShortcut(null)}if(e.key==='Delete'&&selectedShortcut&&document.activeElement?.closest('#apps')){e.preventDefault();recycleShortcut(selectedShortcut)}});
 $('setup').onclick=()=>openApp('setup');
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♩';$('sound').title=sound?'Sounds on':'Sounds off';audio()};
-$('workspace').addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();closeMenus();const menu=$('contextmenu');menu.hidden=false;menu.style.left=Math.min(e.clientX,window.innerWidth-menu.offsetWidth-8)+'px';menu.style.top=Math.min(e.clientY,window.innerHeight-menu.offsetHeight-63)+'px'});
-$('contextmenu').onclick=e=>{const action=e.target.closest('[data-context]')?.dataset.context;if(!action)return;closeMenus();if(action==='refresh')toast('Desktop refreshed.');else openApp(action)};
+let contextShortcut=null;
+$('workspace').addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();closeMenus();const app=e.target.closest('#apps [data-app]');contextShortcut=app?.dataset.app||null;if(contextShortcut)selectShortcut(contextShortcut);const menu=$('contextmenu');menu.innerHTML=contextShortcut?'<button data-context="open">Open</button>'+(!['explorer','trash'].includes(contextShortcut)?'<button data-context="recycle">Move shortcut to Recycle Bin</button>':''):'<button data-context="explorer">Open file explorer</button><button data-context="refresh">Restore desktop shortcuts</button><button data-context="setup">Personalize gift</button>';menu.hidden=false;menu.style.left=Math.max(0,Math.min(e.clientX,window.innerWidth-menu.offsetWidth-8))+'px';menu.style.top=Math.max(0,Math.min(e.clientY,window.innerHeight-menu.offsetHeight-63))+'px'});
+$('contextmenu').onclick=e=>{const action=e.target.closest('[data-context]')?.dataset.context;if(!action)return;closeMenus();if(action==='refresh')resetShortcuts();else if(action==='open')openApp(contextShortcut);else if(action==='recycle')recycleShortcut(contextShortcut);else openApp(action)};
 function closeWindows(){Object.values(opened).forEach(w=>w.remove());opened={};document.querySelectorAll('.dockbtn').forEach(b=>b.classList.remove('open','active'));unlocked=false;updateDone=false}
 $('restart').onclick=()=>{closeMenus();closeWindows();boot()};
 $('shutdown').onclick=()=>{closeMenus();closeWindows();$('offscreen').hidden=false};
@@ -59,4 +75,5 @@ let bootTimer;function boot(){closeMenus();$('login').hidden=true;$('offscreen')
 function end(){if($('ending').style.display==='flex')return;$('endmessage').textContent=cfg.ending;$('ending').style.display='flex';audio();const c=$('fireworks'),ctx=c.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let particles=[],last=0;function size(){c.width=c.clientWidth;c.height=c.clientHeight}size();function fireworks(t){if(!$('ending').style.display||$('ending').style.display==='none')return;ctx.fillStyle='rgba(18,32,46,.18)';ctx.fillRect(0,0,c.width,c.height);if(t-last>600){last=t;const x=c.width*(.12+Math.random()*.76),y=c.height*(.12+Math.random()*.63),color=['#f4d49b','#a7d8c8','#d8a6d7','#f1aa9c'][Math.floor(Math.random()*4)];for(let i=0;i<60;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color})}}particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.012;ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,2.5,2.5)}ctx.globalAlpha=1;endingFrame=requestAnimationFrame(fireworks)}if(!reduced){endingFrame=requestAnimationFrame(fireworks)}}
 $('back').onclick=()=>{$('ending').style.display='none';cancelAnimationFrame(endingFrame)};
 window.addEventListener('resize',()=>Object.values(opened).forEach(w=>{w.style.left=Math.max(0,Math.min(w.offsetLeft,$('workspace').clientWidth-w.offsetWidth))+'px';w.style.top=Math.max(0,Math.min(w.offsetTop,$('workspace').clientHeight-55))+'px'}));
+
 

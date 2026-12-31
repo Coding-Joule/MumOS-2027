@@ -10,3 +10,67 @@ header{height:58px;display:flex;align-items:center;justify-content:space-between
 .win{position:absolute;z-index:30;width:min(650px,calc(100% - 28px));max-height:calc(100% - 18px);display:flex;flex-direction:column;background:#f1f3ee;color:var(--ink);box-shadow:0 26px 70px #06121a80;border:1px solid #ffffff74;border-radius:17px;overflow:hidden;animation:pop .2s ease-out}.win.full{inset:8px!important;width:calc(100% - 16px);height:calc(100% - 16px);max-height:none}.bar{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 18px;background:#dce5df;border-bottom:1px solid #cbd6cf;touch-action:none;cursor:grab;user-select:none}.bar strong{font-size:14px}.controls{display:flex;gap:5px}.controls button{height:34px;width:36px;border-radius:8px;background:#c1d0c7;color:#344b47;font-size:18px}.controls button:last-child:hover{background:#a45150;color:white}.pane{overflow:auto;padding:26px 28px;overscroll-behavior:contain;font-size:16px;line-height:1.5}.pane h2{margin:0 0 6px;font-weight:650;font-size:27px;letter-spacing:-.04em}.sub{margin:0 0 22px;color:#5a716c;font-size:15px}.paper{background:white;border:1px solid #d5ddd6;border-radius:13px;padding:17px 18px;margin:12px 0}.paper h3{margin:0 0 5px;font-size:17px}.paper p{margin:0;white-space:pre-wrap}.tag{font-size:12px;color:#5b7469;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.primary{background:#214f51;color:white;padding:11px 18px;border-radius:10px;font-weight:600;min-height:44px}.primary:hover{background:#346d70}.secondary{color:#244747;background:#e2e9e3;border:1px solid #c6d2c8;padding:10px 14px;border-radius:10px;min-height:44px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.status{font-size:14px;color:#536f67;min-height:22px}.metric{display:grid;grid-template-columns:1fr auto;gap:7px;margin:15px 0;font-size:14px}.meter{grid-column:1/-1;height:8px;background:#dbe4dc;border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;background:#447f75;border-radius:8px}.term{padding:17px;background:#101f24;color:#c3f1d7;border-radius:11px;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:220px;max-height:310px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.terminalform{display:flex;gap:8px;margin-top:10px}.terminalform input{min-width:0;flex:1}.pane input:not([type=file]),.pane textarea{width:100%;border:1px solid #c3d0c9;background:white;border-radius:9px;padding:11px;color:var(--ink);font-size:16px}.pane textarea{min-height:95px;resize:vertical}.field{display:block;margin-bottom:14px;font-weight:600;font-size:14px}.field input,.field textarea{display:block;margin-top:5px;font-weight:400}.hint{font-size:14px;color:#64756b}.vaultlock{display:grid;place-items:center;width:64px;height:64px;font-size:30px;background:#e5e0f0;border-radius:18px;margin-bottom:16px}video{width:100%;max-height:55vh;background:#15222c;border-radius:12px}.letter{padding:25px;background:#fffdf5;border:1px solid #e0d6be;border-radius:10px;margin-top:15px;font-family:Georgia,serif;font-size:19px;white-space:pre-wrap}.tabbar{display:flex;gap:8px;flex-wrap:wrap}.tabbar button.active{background:#214f51;color:white}.notification{position:absolute;z-index:75;top:70px;right:18px;max-width:min(360px,90vw);background:#eff4ef;color:#243c42;padding:13px 18px;border-radius:12px;box-shadow:0 8px 24px #0003;display:none}
 #boot,#ending{position:absolute;inset:0;background:#101e2b;z-index:100;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:24px}.bootlogo{width:76px;height:76px;display:grid;place-items:center;border:1px solid #d8c896;border-radius:50%;font-size:42px;color:#d8c896}.bootname{font-size:37px;font-weight:300;margin:20px 0 5px}.boottext{font:13px/1.5 monospace;color:#b9c9c2;height:110px;text-align:left;max-width:100%;width:420px;white-space:pre-wrap}.progress{width:min(350px,80vw);height:4px;background:#ffffff18;border-radius:8px;overflow:hidden}.progress span{height:100%;background:#d7c695;display:block;width:0;transition:width .4s}.skip{margin-top:25px;background:transparent;color:#c4d2d1;padding:10px}#ending{display:none;background:#12202e;text-shadow:0 2px 20px #000;overflow:hidden}#ending canvas{position:absolute;inset:0;width:100%;height:100%}.endcopy{z-index:2;position:relative;max-width:650px}.endcopy h1{font-size:clamp(56px,11vw,110px);font-weight:300;letter-spacing:-.07em;margin:8px 0;color:#f1d798}.endcopy p{font-size:clamp(19px,3vw,27px);white-space:pre-wrap;line-height:1.5}.endcopy button{margin-top:15px}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}@media(max-width:680px){header{height:52px;padding:0 12px}.brand small{display:none}.topright{gap:6px}.topright .glassbtn{padding:8px}.topright #clock{font-size:12px}#workspace{inset:52px 0 76px}.hero{top:5%;left:7%;max-width:90%}.hero h1{font-size:clamp(52px,14vw,82px);margin:12px 0}.hero p{font-size:15px;max-width:320px}.systemcard{display:none}.apps{left:5%;right:5%;top:auto;bottom:8%;grid-template-columns:repeat(3,1fr);gap:8px}.tile{width:53px;height:53px;border-radius:16px;font-size:25px}.app{min-height:78px;gap:6px}.app em{font-size:12px}.win{border-radius:13px}.pane{padding:20px 16px}.dockbtn{width:36px;height:40px;font-size:18px}#dock{gap:5px;padding:7px}.boottext{font-size:12px}}@media(max-height:550px) and (min-width:681px){.hero{top:8%}.systemcard{display:none}.apps{top:4%;grid-template-columns:repeat(3,100px);gap:8px}.app{min-height:80px}.tile{width:50px;height:50px;font-size:24px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* PC desktop layout — uses the existing MumOS wallpaper. */
+[hidden]{display:none!important}
+#workspace{inset:0 0 55px}
+.apps{inset:16px auto auto 14px;display:grid;grid-template-columns:repeat(2,96px);grid-auto-rows:100px;gap:8px 8px;align-content:start;justify-content:start;max-height:calc(100% - 20px);overflow:auto}
+.app{min-height:0;width:96px;height:96px;border:1px solid transparent;gap:6px;padding:8px 3px 4px;border-radius:6px}
+.app:hover,.app:focus-visible{background:#b6e2e41b;border-color:#b7d6dc60}
+.app .tile{width:48px;height:48px;border-radius:9px;font-size:26px;box-shadow:0 4px 12px #0005,inset 0 1px #ffffff60}
+.app em{font-size:13px;line-height:1.2;max-width:88px;font-weight:500}
+.tile.explorer{background:linear-gradient(160deg,#f7d784,#b89348);color:#fff8dc}
+.tile.trash{background:linear-gradient(150deg,#c1d2d0,#527b83);color:#fff}
+.tile.setup{background:linear-gradient(145deg,#a6b7b8,#526c75)}
+.desktopmark{position:absolute;bottom:18px;right:24px;color:#c2d5d5a0;font-size:13px;letter-spacing:.05em;pointer-events:none}
+#taskbar{position:absolute;z-index:90;bottom:0;left:0;right:0;height:55px;background:#111f2cf0;border-top:1px solid #76929455;backdrop-filter:blur(18px);display:flex;align-items:center;padding:0 10px;gap:9px;color:#e4eeec}
+#startbtn{display:flex;align-items:center;gap:7px;background:#25434e;color:#e7eeee;border:1px solid #7faaa73d;border-radius:7px;padding:7px 14px;height:42px;font-weight:650;font-size:14px}
+.startlogo{color:#e1d6ac;font-size:23px;line-height:1}
+#taskbar #dock{position:static;transform:none;flex:1;min-width:0;max-width:none;padding:0;gap:4px;background:none;border:0;box-shadow:none;border-radius:0;backdrop-filter:none;justify-content:flex-start;overflow-x:auto}
+.dockbtn{flex:none;width:43px;height:43px;border-radius:6px;background:#ffffff08;font-size:24px}
+.dockbtn.open{background:#ffffff15}
+.dockbtn.open:after{width:18px;height:3px;border-radius:3px;bottom:2px}
+.dockbtn.active{background:#49717b88}
+.tray{display:flex;gap:6px;align-items:center}
+.tray button{height:42px;padding:3px 9px;border-radius:6px;color:#e5efee;background:transparent;text-align:center;white-space:pre-line;font-size:13px}
+.tray button:hover,#startbtn:hover,.startaction:hover{background:#ffffff20}
+.startmenu{position:absolute;z-index:95;left:10px;bottom:62px;width:min(410px,calc(100vw - 20px));max-height:calc(100dvh - 75px);overflow:auto;box-shadow:0 15px 45px #0008;background:#1a2c3aef;border:1px solid #8aafab66;border-radius:12px;color:#f0f4ef;backdrop-filter:blur(20px);padding:16px}
+.starttop{display:flex;align-items:center;gap:12px;padding:3px 2px 15px}
+.starttop small{display:block;color:#a8bfbe;font-size:13px}
+.profileicon{width:41px;height:41px;border-radius:50%;display:grid;place-items:center;color:#172c3a;background:#dacda1;font-size:20px;font-weight:600}
+#appsearch{width:100%;background:#0e1c2a;color:#f4f8f3;border:1px solid #5e7c84;border-radius:8px;font-size:16px;padding:11px 12px}
+.startapps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.startapps button{display:flex;flex-direction:column;align-items:center;gap:6px;background:#ffffff09;color:#f2f4ef;min-height:83px;border-radius:8px;padding:9px 4px;font-size:12px}
+.startapps button:hover{background:#ffffff18}
+.startapps .tile{width:38px;height:38px;font-size:22px;border-radius:7px}
+.startfoot{display:flex;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:12px;gap:5px}
+.startaction{background:transparent;color:#d5e5e2;border-radius:6px;padding:8px;font-size:14px;min-height:40px}
+.contextmenu{position:absolute;z-index:96;display:grid;background:#eaf0ed;color:#21333c;border:1px solid #b7c8c8;border-radius:8px;min-width:190px;box-shadow:0 12px 30px #0005;padding:5px}
+.contextmenu button{padding:12px 14px;text-align:left;background:transparent;color:#21333c;font-size:14px;border-radius:5px}
+.contextmenu button:hover{background:#d1dedb}
+.win{border-radius:8px;min-width:min(280px,100%);min-height:180px;max-width:100%;box-shadow:0 15px 45px #06121a8f;background:#f1f3ee}
+.win .bar{height:44px;padding:0 6px 0 12px;border-bottom:1px solid #b8c9c4;cursor:move}
+.win .bar strong{display:flex;gap:9px;align-items:center}
+.win .controls{gap:2px}
+.win .controls button{background:transparent;width:40px;height:34px;border-radius:4px}
+.win .controls button:hover{background:#bccdc7}
+.win .controls button:last-child:hover{background:#ad4848;color:white}
+.win .pane{flex:1;min-height:0}
+.resizehandle{width:22px;height:22px;position:absolute;bottom:0;right:0;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,#829690 48%,transparent 52%,transparent 60%,#829690 63%,transparent 67%)}
+.win.full .resizehandle{display:none}
+#login,#offscreen{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;z-index:110;color:#e5efed;background:#10202c}
+#login{background:linear-gradient(145deg,#142938dd,#2f575cde),radial-gradient(circle at 75% 20%,#d9c28c,#162733)}
+.loginbox{display:grid;justify-items:center;gap:14px}
+.loginbox h1{font-size:32px;margin:0 0 8px;font-weight:500}
+.loginavatar{width:98px;height:98px;font-size:48px;box-shadow:0 12px 45px #0004}
+#offscreen p{margin:24px 0}
+.explorertools{display:flex;align-items:center;gap:9px;background:#e3ebe6;border:1px solid #cbd7d1;border-radius:6px;padding:9px 12px;font-size:13px;color:#45645e}
+.explorerlist{margin-top:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.filebutton{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:100px;border:1px solid #d4dfd7;background:#fff;border-radius:7px;color:#284747;padding:13px 8px;font-size:14px}
+.filebutton:hover{background:#e6eeea}
+.filebutton .tile{width:45px;height:45px;font-size:24px;border-radius:7px}
+@media(max-width:680px){#workspace{inset:0 0 53px}.apps{inset:10px auto auto 9px;grid-template-columns:repeat(2,82px);grid-auto-rows:83px;gap:5px}.app{width:82px;height:83px;padding:5px 1px;gap:5px}.app .tile{width:42px;height:42px;font-size:23px}.app em{font-size:12px}.desktopmark{right:12px;bottom:10px}#taskbar{height:53px;padding:0 6px;gap:4px}#startbtn{padding:6px 10px}#startbtn span:last-child{display:none}.dockbtn{width:36px;height:40px;font-size:19px}.tray button{padding:3px 5px;font-size:11px}.startmenu{bottom:59px}}
+@media(max-height:560px){.apps{grid-template-columns:repeat(3,90px);grid-auto-rows:83px;gap:5px}.app{width:90px;height:83px}.startmenu{max-height:calc(100dvh - 68px)}}
+.win{max-height:calc(100% - 64px)}
+.win.full{width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-height:none!important}
